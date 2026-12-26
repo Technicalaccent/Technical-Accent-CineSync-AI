@@ -1,4 +1,3 @@
-[PULL_REQUEST_TEMPLATE.md](https://github.com/user-attachments/files/36873562/PULL_REQUEST_TEMPLATE.md)
 ## Summary
 
 ## Tests performed
