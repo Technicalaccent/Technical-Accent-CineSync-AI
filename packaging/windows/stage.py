@@ -1,0 +1,20 @@
+from pathlib import Path
+from shutil import copyfile,copytree
+import hashlib,sys
+p=Path('package')
+u=Path('update')
+s=Path(sys.argv[1])
+for n in ['src','assets']:copytree(s/n,p/n)
+for n in ['LICENSE','main.py','register_learned.py','MODEL_LICENSES.md','SECURITY.md']:copyfile(s/n,p/n)
+for n in ['desktop.py','downloads.json','dependencies.py','install.cmd']:copyfile(u/n,p/('Install dependencies.cmd' if n=='install.cmd' else n))
+(p/'_soundfile_data').mkdir()
+(p/'_soundfile_data/__init__.py').write_text('')
+copyfile('../obj/Release/sndfile.dll',p/'_soundfile_data/libsndfile_x64.dll')
+(p/'licenses').mkdir()
+copyfile('../snd.zip',p/'licenses/libsndfile-source.zip')
+copyfile(next(Path('..').glob('libsndfile-*/COPYING')),p/'licenses/LGPL-2.1.txt')
+copyfile(Path(sys.argv[2])/'COPYING',p/'licenses/NSIS.txt')
+copyfile(u/'build-sound.cmd',p/'licenses/build-sound.cmd')
+assert b'STATE_DIR' in (p/'src/music_features.py').read_bytes()
+copyfile(u/"_soundfile.py",p/"_soundfile.py")
+copyfile(u/"SoundFile.txt",p/"licenses/SoundFile.txt")
