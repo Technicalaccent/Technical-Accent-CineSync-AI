@@ -10,9 +10,11 @@ import numpy as np
 from scipy.signal import windows
 
 
+STATE_DIR=Path(__file__).resolve().parents[1]
+
 def cache_path(key):
     digest = hashlib.sha256(repr(("features-3", key)).encode()).hexdigest()
-    return Path(__file__).resolve().parents[1]/".cache"/"analysis"/(digest+".json")
+    return STATE_DIR/".cache"/"analysis"/(digest+".json")
 
 
 def store(path, analysis):
